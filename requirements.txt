@@ -1,0 +1,4 @@
+mcp>=1.30,<2
+cryptography>=46,<52
+python-dotenv>=1,<2
+pywin32>=310; sys_platform == "win32"
