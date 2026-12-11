@@ -13,7 +13,9 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const SERVER = path.join(ROOT, "server.py");
+const LINKEDIN_WORKSPACE = path.join(ROOT, "linkedin_workspace.py");
 const REQUIREMENTS = path.join(ROOT, "requirements.txt");
+const LINKEDIN_REQUIREMENTS = path.join(ROOT, "requirements-linkedin.txt");
 const RUNTIME = process.env.SOCIAL_MCP_RUNTIME_DIR || path.join(os.homedir(), ".social-mcp", "runtime");
 const STAMP = path.join(RUNTIME, "requirements.sha256");
 const MIN_PYTHON = [3, 12];
@@ -75,24 +77,31 @@ function run(command, args) {
   if (result.status !== 0) fail(`${path.basename(command)} ${args.join(" ")} failed with exit code ${result.status}.`);
 }
 
-function ensureRuntime(base) {
+function ensureRuntime(base, workspaceMode) {
   const python = venvPython();
-  const stamp = `${digest(REQUIREMENTS)}:${base.version}`;
+  const requirements = workspaceMode ? LINKEDIN_REQUIREMENTS : REQUIREMENTS;
+  // The workspace requirements include the base ones, so a workspace runtime also serves
+  // --worker and --connect. Without this, alternating modes reinstalls on every launch.
+  const full = `${digest(REQUIREMENTS)}+${digest(LINKEDIN_REQUIREMENTS)}:${base.version}`;
+  const stamp = workspaceMode ? full : `${digest(REQUIREMENTS)}:${base.version}`;
   const current = fs.existsSync(STAMP) ? fs.readFileSync(STAMP, "utf8").trim() : "";
-  if (fs.existsSync(python) && current === stamp) return python;
+  if (fs.existsSync(python) && (current === stamp || current === full)) return python;
 
   fs.mkdirSync(RUNTIME, { recursive: true });
   console.error(`[socialkit-mcp] Preparing the Python runtime in ${RUNTIME} (first run only)...`);
   if (!fs.existsSync(python)) run(base.executable, ["-m", "venv", RUNTIME]);
-  run(python, ["-m", "pip", "install", "--disable-pip-version-check", "-r", REQUIREMENTS]);
+  run(python, ["-m", "pip", "install", "--disable-pip-version-check", "-r", requirements]);
   fs.writeFileSync(STAMP, stamp);
   return python;
 }
 
 function main() {
   const base = findPython();
-  const python = ensureRuntime(base);
-  const child = spawn(python, [SERVER, ...process.argv.slice(2)], {
+  const args = process.argv.slice(2);
+  const workspaceMode = args[0] === "--workspace";
+  if (workspaceMode) args.shift();
+  const python = ensureRuntime(base, workspaceMode);
+  const child = spawn(python, [workspaceMode ? LINKEDIN_WORKSPACE : SERVER, ...args], {
     cwd: ROOT,
     stdio: "inherit",
     windowsHide: true,

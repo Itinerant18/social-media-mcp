@@ -13,7 +13,7 @@ from fastmcp.server.proxy import ProxyClient
 async def run():
     uvx = shutil.which("uvx")
     if not uvx:
-        raise SystemExit("Install uv (uvx) to run the LinkedIn workspace.")
+        raise SystemExit("Install uv (https://docs.astral.sh/uv/getting-started/installation/) and ensure uvx is on PATH to run LinkedIn browser tools.")
     # Each upstream keeps its own session. Only the publishing process loads the project .env.
     desktop = {k: os.environ[k] for k in ("LOCALAPPDATA", "APPDATA", "TEMP", "TMP",
                                           "USERPROFILE", "DISPLAY", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR")
@@ -26,7 +26,7 @@ async def run():
             chrome = str(installed)
     if chrome:
         browser_env["CHROME_PATH"] = chrome
-    browser = StdioTransport(uvx, ["--offline", "mcp-server-linkedin==4.32.0", "--transport", "stdio"],
+    browser = StdioTransport(uvx, ["mcp-server-linkedin==4.32.0", "--transport", "stdio"],
                              cwd=str(Path.home()), env=browser_env, keep_alive=False)
     project = Path(__file__).resolve().parent
     publishing_env = {k: v for k, v in os.environ.items() if k.startswith(

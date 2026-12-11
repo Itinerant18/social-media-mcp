@@ -1,6 +1,6 @@
 {
   "name": "socialkit-mcp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "MCP server for social media publishing and scheduling across LinkedIn, Instagram, Facebook, Threads and X. Connect accounts with OAuth, draft posts, publish or schedule them, and track per-platform delivery from any AI agent.",
   "keywords": [
     "mcp",
@@ -29,6 +29,7 @@
   "files": [
     "bin/",
     "server.py",
+    "linkedin_workspace.py",
     "storage.py",
     "oauth_flow.py",
     "net.py",
@@ -36,6 +37,7 @@
     "x_linkedin.py",
     "linkedin_content.py",
     "requirements.txt",
+    "requirements-linkedin.txt",
     ".env.example",
     "README.md",
     "LICENSE"

@@ -1,7 +1,7 @@
 {
   "name": "socialkit",
   "displayName": "SocialKit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Social media MCP tools and slash commands for LinkedIn, Instagram, Facebook, Threads and X.",
   "author": {
     "name": "Itinerant18",

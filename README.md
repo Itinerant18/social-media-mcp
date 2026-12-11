@@ -11,7 +11,7 @@ Works with any stdio MCP client. Ready-made plugins add slash commands for **Cla
 
 ## Requirements
 
-- **Node.js 18+** for the npm launcher (it creates a private Python runtime on first run), or **Python 3.12+** to run from source.
+- **Node.js 18+** for the npm launcher (it creates a private Python runtime on first run), **uv** for the LinkedIn browser tools, or **Python 3.12+** to run from source.
 - A developer app for each platform you want to connect (see [Platform setup](#platform-setup)).
 - The callback port `8765` free on loopback while connecting an account.
 
@@ -20,20 +20,20 @@ Works with any stdio MCP client. Ready-made plugins add slash commands for **Cla
 ### 1. Install
 
 ```bash
-npx -y socialkit-mcp
+npx -y socialkit-mcp --workspace
 ```
 
 Or install it globally:
 
 ```bash
 npm install -g socialkit-mcp
-socialkit-mcp
+socialkit-mcp --workspace
 ```
 
-`npx socialkit-mcp --worker` runs the delivery worker without an agent. `npx socialkit-mcp --connect linkedin` starts a browser connection.
+`npx socialkit-mcp --worker` runs the delivery worker without an agent. `npx socialkit-mcp --connect linkedin` starts a browser connection. To include browser-based LinkedIn tools such as job search, launch `npx socialkit-mcp --workspace` instead (requires [uv](https://docs.astral.sh/uv/getting-started/installation/)).
 
 <details>
-<summary>Run from source instead (Python 3.12+)</summary>
+<summary>Run from source instead (Python 3.12+ and uv)</summary>
 
 ```powershell
 python -m venv .venv
@@ -108,7 +108,7 @@ Register a stdio server with this JSON shape:
   "mcpServers": {
     "socialkit": {
       "command": "npx",
-      "args": ["-y", "socialkit-mcp"]
+      "args": ["-y", "socialkit-mcp", "--workspace"]
     }
   }
 }
@@ -168,18 +168,18 @@ npx socialkit-mcp --worker
 
 Queued work survives restarts and runs when a worker is available. A published destination has a provider receipt. A failed destination has an explicit rejection or local setup error. An uncertain destination may already have published, so check the social account before creating another draft. An interrupted in-flight delivery becomes uncertain after 30 minutes. Workers share a SQLite queue and claim each destination atomically.
 
-## LinkedIn workspace (optional)
+## LinkedIn browser workspace
 
-`linkedin_workspace.py` combines the browser-based LinkedIn MCP with the publishing server in one stdio connection. It adds profile, company, feed, inbox, jobs and outreach tools alongside the OAuth publishing tools.
+The normal launcher exposes publishing tools. The browser workspace adds LinkedIn member, company, people search, feed, inbox, outreach, and jobs operations to that same MCP connection. It includes job search, job detail and application-link lookup, saved jobs, save/dismiss job, Easy Apply form review, and Easy Apply submission. It also exposes the browser server's other tools directly with a `browser_` prefix, alongside the existing `social_` publishing tools.
 
 ```bash
 python -m pip install -r requirements-linkedin.txt
-uvx mcp-server-linkedin==4.32.0 --login   # one-time browser sign-in
+npx socialkit-mcp --workspace
 ```
 
-Register the absolute path to `linkedin_workspace.py` with that Python executable as a stdio MCP server. The browser uses its own LinkedIn sign-in, separate from the OAuth account. Set `CHROME_PATH` to use a specific Chrome installation.
+The first browser operation may open a LinkedIn login window. Sign in there, or run `uvx mcp-server-linkedin==4.32.0 --login` once beforehand. The browser login is separate from the LinkedIn OAuth connection used for publishing. Set `CHROME_PATH` to use a specific Chrome installation. To use this mode in an MCP client configuration, add `--workspace` to the existing `socialkit-mcp` arguments.
 
-Browser confirmation requirements for outreach and job applications still apply. Company Page publishing, organization analytics, and the versioned feed APIs for comments and reactions require additional LinkedIn products or scopes. The member app currently uses `openid profile w_member_social`. [LinkedIn access](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access) · [Comments API permissions](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/comments-api)
+Search and read operations do not submit applications. Easy Apply form inspection can save a draft of answers; application submission sends the reviewed answers. Messaging, connection invitations, job dismissal, and applications should be used only when explicitly requested. Browser operations depend on LinkedIn's current page structure and the signed-in account's access. Company Page publishing, organization analytics, and versioned feed APIs for comments and reactions require additional LinkedIn products or scopes. The member app currently uses `openid profile w_member_social`. [LinkedIn access](https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access) · [Comments API permissions](https://learn.microsoft.com/en-us/linkedin/marketing/community-management/shares/comments-api)
 
 ## Security and local data
 

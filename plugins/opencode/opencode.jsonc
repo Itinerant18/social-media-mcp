@@ -7,7 +7,7 @@
     "servers": {
       "socialkit": {
         "type": "local",
-        "command": ["npx", "-y", "socialkit-mcp"],
+        "command": ["npx", "-y", "socialkit-mcp", "--workspace"],
         "enabled": true
       }
     }
