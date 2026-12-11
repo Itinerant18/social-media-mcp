@@ -1,0 +1,20 @@
+{
+  "name": "social-media-mcp",
+  "interface": {
+    "displayName": "SocialKit"
+  },
+  "plugins": [
+    {
+      "name": "socialkit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+// Merge this into ~/.config/opencode/opencode.json (or a project opencode.json).
+// Then copy commands/*.md into ~/.config/opencode/commands/ (global)
+// or .opencode/commands/ (project).
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "socialkit": {
+        "type": "local",
+        "command": ["npx", "-y", "socialkit-mcp"],
+        "enabled": true
+      }
+    }
+  }
+}

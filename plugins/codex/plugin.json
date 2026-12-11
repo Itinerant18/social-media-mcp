@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "socialkit",
+  "version": "0.1.0",
+  "description": "Social media MCP tools and slash commands for LinkedIn, Instagram, Facebook, Threads and X.",
+  "author": {
+    "name": "Itinerant18",
+    "url": "https://github.com/Itinerant18"
+  },
+  "homepage": "https://github.com/Itinerant18/social-media-mcp",
+  "repository": "https://github.com/Itinerant18/social-media-mcp",
+  "license": "MIT",
+  "keywords": ["social-media", "mcp", "linkedin", "instagram", "facebook", "threads"]
+}

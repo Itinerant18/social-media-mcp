@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "socialkit": {
+      "command": "npx",
+      "args": ["-y", "socialkit-mcp"]
+    }
+  }
+}

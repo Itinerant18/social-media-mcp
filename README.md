@@ -69,6 +69,16 @@ python server.py --worker
 
 Queued work survives restarts and runs when a worker is available. A published destination has a provider receipt. A failed destination has an explicit rejection or local setup error. An uncertain destination may already have published. Check the social account before creating another draft. An interrupted in-flight delivery becomes uncertain after 30 minutes. Workers share a SQLite queue and claim each destination atomically.
 
+## Agent plugins
+
+Ready-made plugins for Claude Code, Codex, Antigravity and OpenCode bundle this MCP with slash commands (`/social`, `/social-connect`, `/social-post`, `/social-schedule`). See [plugins/README.md](plugins/README.md) for per-host install steps.
+
+In Claude Code, install from the marketplace in one step:
+
+```text
+/plugin install socialkit --marketplace Itinerant18/social-media-mcp
+```
+
 ## Install on another machine or agent
 
 With Node.js 18 or newer, install from npm. The launcher creates a private Python runtime on first use and needs Python 3.12 or newer on the machine:

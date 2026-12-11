@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "socialkit",
+  "displayName": "SocialKit",
+  "version": "0.1.0",
+  "description": "Social media MCP tools and slash commands for LinkedIn, Instagram, Facebook, Threads and X.",
+  "suggestedPrompts": [
+    "Show my connected social media accounts",
+    "Connect my LinkedIn account",
+    "Draft a post about our new release"
+  ]
+}

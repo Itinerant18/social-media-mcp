@@ -1,0 +1,15 @@
+{
+  "name": "social-media-mcp",
+  "description": "SocialKit plugins for the Social Media MCP",
+  "owner": {
+    "name": "Itinerant18",
+    "url": "https://github.com/Itinerant18"
+  },
+  "plugins": [
+    {
+      "name": "socialkit",
+      "source": "./plugins/claude-code",
+      "description": "Social media MCP tools and slash commands for LinkedIn, Instagram, Facebook, Threads and X."
+    }
+  ]
+}
