@@ -71,7 +71,35 @@ Queued work survives restarts and runs when a worker is available. A published d
 
 ## Install on another machine or agent
 
-Use Python 3.12 or newer. In PowerShell, from the project directory:
+With Node.js 18 or newer, install from npm. The launcher creates a private Python runtime on first use and needs Python 3.12 or newer on the machine:
+
+```bash
+npm install -g socialkit-mcp
+socialkit-mcp
+```
+
+Or run it without a global install:
+
+```bash
+npx -y socialkit-mcp
+```
+
+Register it with any stdio MCP client:
+
+```json
+{
+  "mcpServers": {
+    "social-media": {
+      "command": "npx",
+      "args": ["-y", "socialkit-mcp"]
+    }
+  }
+}
+```
+
+For npm and global installs, keep `.env` in `~/.social-mcp/.env` (or `SOCIAL_MCP_DATA_DIR`). `npx socialkit-mcp --worker` runs the delivery worker, and `npx socialkit-mcp --connect linkedin` starts a browser connection.
+
+Without npm, use Python 3.12 or newer. In PowerShell, from the project directory:
 
 ```powershell
 python -m venv .venv

@@ -2,6 +2,7 @@
 import argparse
 import json
 import logging
+import os
 import threading
 import time
 from contextlib import asynccontextmanager
@@ -20,6 +21,8 @@ from oauth_flow import ADAPTERS, Consent, config_for
 from storage import Store
 
 load_dotenv(Path(__file__).with_name(".env"))
+# npm and global installs keep the user's configuration beside the data directory.
+load_dotenv(Path(os.getenv("SOCIAL_MCP_DATA_DIR") or Path.home() / ".social-mcp") / ".env")
 Platform = Literal["instagram", "facebook", "threads", "x", "linkedin"]
 
 

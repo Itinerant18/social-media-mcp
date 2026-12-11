@@ -1,0 +1,57 @@
+{
+  "name": "socialkit-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for social media publishing and scheduling across LinkedIn, Instagram, Facebook, Threads and X. Connect accounts with OAuth, draft posts, publish or schedule them, and track per-platform delivery from any AI agent.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "social-media",
+    "social-media-mcp",
+    "linkedin",
+    "linkedin-mcp",
+    "instagram",
+    "facebook",
+    "threads",
+    "x",
+    "twitter",
+    "ai-agent",
+    "ai-tools",
+    "publishing",
+    "scheduler",
+    "marketing-automation",
+    "content-automation"
+  ],
+  "license": "MIT",
+  "bin": {
+    "socialkit-mcp": "bin/socialkit-mcp.js"
+  },
+  "files": [
+    "bin/",
+    "server.py",
+    "storage.py",
+    "oauth_flow.py",
+    "net.py",
+    "meta.py",
+    "x_linkedin.py",
+    "linkedin_content.py",
+    "requirements.txt",
+    ".env.example",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Itinerant18/social-media-mcp.git"
+  },
+  "homepage": "https://github.com/Itinerant18/social-media-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Itinerant18/social-media-mcp/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
