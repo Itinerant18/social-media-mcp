@@ -142,6 +142,7 @@ Search and read operations do not submit applications. Easy Apply form inspectio
 - Client secrets live only in your local environment file. They are never returned by the tools.
 - X refreshes its token on demand, Threads can renew an unexpired token, and LinkedIn refresh depends on the app's entitlement. Reconnect after a grant expires or is revoked.
 - Provider API calls are HTTPS-only, with no redirects and bounded response sizes.
+- See the [Privacy Policy](docs/PRIVACY.md) and [Data Deletion](docs/DATA_DELETION.md) instructions.
 
 ## Development
 
