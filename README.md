@@ -142,7 +142,14 @@ Search and read operations do not submit applications. Easy Apply form inspectio
 - Client secrets live only in your local environment file. They are never returned by the tools.
 - X refreshes its token on demand, Threads can renew an unexpired token, and LinkedIn refresh depends on the app's entitlement. Reconnect after a grant expires or is revoked.
 - Provider API calls are HTTPS-only, with no redirects and bounded response sizes.
-- See the [Privacy Policy](docs/PRIVACY.md) and [Data Deletion](docs/DATA_DELETION.md) instructions.
+
+## Privacy and data deletion
+
+- [Privacy Policy](https://itinerant18.github.io/social-media-mcp/privacy/)
+- [Data deletion instructions](https://itinerant18.github.io/social-media-mcp/data-deletion/)
+- [Data deletion request template](https://itinerant18.github.io/social-media-mcp/data-deletion-request/)
+
+SocialKit runs locally: account credentials and drafts stay under `~/.social-mcp`, encrypted at rest, and nothing is sent to a developer-operated server. Content goes to a social platform only when you publish it.
 
 ## Development
 

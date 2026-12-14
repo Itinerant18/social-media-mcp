@@ -57,4 +57,4 @@ The developer operates no server that holds your data. Deleting the directory ab
 
 ## Requests and questions
 
-If you need help with a deletion request, email [itinerant018@gmail.com](mailto:itinerant018@gmail.com) with the subject "Data deletion". We aim to respond within 30 days.
+If you need help with a deletion request, email [itinerant018@gmail.com](mailto:itinerant018@gmail.com) with the subject "Data deletion", or use the [data deletion request template](/data-deletion-request/). We aim to respond within 30 days.
