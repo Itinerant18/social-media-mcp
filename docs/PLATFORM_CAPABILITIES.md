@@ -1,6 +1,6 @@
 # Platform capabilities
 
-What a user can do on LinkedIn, Threads, Instagram and Facebook. This is a general reference for the apps themselves, not a description of what SocialKit MCP exposes.
+SocialKit indexes this inventory in `list_social_capabilities`. Search by platform and keyword to find a dedicated API tool or an interactive web or device workflow. Each result includes an operation ID and the available routes. [Using these operations](../README.md#interactive-web-and-mobile-operations)
 
 Features vary by region, device, account type and rollout. Items marked 2026 are recent additions.
 
@@ -33,7 +33,7 @@ Professional network for careers, content and business relationships.
 
 - Post text, images, multi-image, video, documents/carousels, polls
 - Write articles and newsletters
-- Create events (in person or online), LinkedIn Live (with tools), audio events
+- Create in-person or online events and set up LinkedIn Live with a streaming partner. LinkedIn retired native audio events. [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a7144422)
 - Repost (share with your thoughts), quote in comments
 - Edit and delete your posts and comments, pin comments (2026)
 - React (like, celebrate, support, love, insightful, funny), comment, reply
@@ -116,7 +116,7 @@ Visual social app built around photos, video and stories.
 
 - Feed photo and video posts, carousels, Reels
 - Stories (24 hours), Highlights, Close Friends stories
-- Live and Live Shopping
+- Live broadcasts. Instagram retired product tagging during Live Shopping. [Instagram for Business](https://business.facebook.com/business/news/instagram/instagram-live-shopping-reach-customers)
 - Editing: filters, crop, text, alt text, collaborators, location, tags, music
 - Drafts, archive, pin to profile, delete
 - Schedule posts (professional accounts), cross-post to Facebook and Threads
@@ -139,14 +139,14 @@ Visual social app built around photos, video and stories.
 
 - DMs: text, photos, voice notes, vanish mode, disappearing messages, reactions, replies, pinned chats
 - Group chats, message requests, Close Friends
-- Broadcast channels (one-to-many), Notes, Instants (ephemeral camera messages, 2026), Notes attached to posts and Reels (2026)
+- Broadcast channels, Notes and Instants ephemeral camera messages. Instagram removed Notes attached to feed posts and Reels. [Instagram announcement](https://www.instagram.com/reel/DHqWmG4SDgr/)
 - AI chat features where available
 
 ### Discovery and shopping
 
 - Explore page, search (people, hashtags, keywords, audio, places, Reels)
 - Shopping: product tags, shops, checkout where available, creator shops
-- Guides, Fundraisers, QR code
+- Fundraisers and QR codes. Instagram retired Guides. [Guides retirement](https://www.socialmediatoday.com/news/instagrams-retiring-guides-posting-option-next-month/699984/)
 
 ### Professional and creator tools
 

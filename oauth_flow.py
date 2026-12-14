@@ -65,8 +65,12 @@ class Consent:
         finally:
             self.close()
 
-    def begin(self, platform):
+    def begin(self, platform, access=None):
         config = config_for(platform)
+        optional = meta.OPTIONAL_SCOPES.get(platform, {})
+        if set(access or []) - optional.keys():
+            raise ValueError("The requested optional access is unavailable for this provider.")
+        config["extra_scopes"] = [optional[name] for name in dict.fromkeys(access or [])]
         state, verifier = secrets.token_urlsafe(32), secrets.token_urlsafe(48)
         digest = hashlib.sha256(verifier.encode()).digest()
         challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()

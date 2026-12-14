@@ -5,10 +5,10 @@ description: Draft a social media post for review, then publish it to the connec
 
 The user's content: $ARGUMENTS
 
-1. Call `list_accounts`. If there are no targets, offer `/social-connect` and stop.
+1. Identify the requested account, destination and format. Call `list_accounts` for OAuth publishing targets. For a group post, Story poll, personal Facebook status or another app-only format, use the `/social` operation workflow to open the composer on the signed-in account. When a required OAuth target is missing, offer the connection flow or an available signed-in route.
 2. If the content is missing, ask for it.
-3. Call `create_draft` with the connected targets and the text. Use `create_linkedin_draft` instead when LinkedIn-specific options are needed (image, article URL, reshare, audience).
-4. Show each destination and the exact text. Ask for confirmation before publishing.
-5. Only after explicit confirmation, call `publish_post` with the draft ID, then `get_post` and report every destination's state and provider post ID.
+3. For OAuth targets, use `create_draft` for text or supported single images, `create_linkedin_draft` for LinkedIn options, or `create_meta_media_draft` for Instagram and Threads videos, carousels, Instagram Reels and Stories. For interactive operations, prepare the content in the selected composer.
+4. Show each destination, media and exact text. Ask for confirmation before publishing.
+5. For an OAuth draft, call `publish_post` and then `get_post`. For a signed-in workflow, use the visible publish control and inspect the result. Report the receipt or the outcome visible on screen for each destination.
 
 Never publish without explicit user confirmation.

@@ -72,7 +72,8 @@ function digest(file) {
 }
 
 function run(command, args) {
-  const result = spawnSync(command, args, { stdio: "inherit", windowsHide: true });
+  // stdout belongs to the MCP transport, including during first-run installation.
+  const result = spawnSync(command, args, { stdio: ["ignore", process.stderr, process.stderr], windowsHide: true });
   if (result.error) fail(`Could not run ${command}: ${result.error.message}`);
   if (result.status !== 0) fail(`${path.basename(command)} ${args.join(" ")} failed with exit code ${result.status}.`);
 }

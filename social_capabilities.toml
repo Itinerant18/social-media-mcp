@@ -1,0 +1,286 @@
+# Each key identifies an agent workflow. The URL is its starting screen.
+[linkedin.profile]
+url = "https://www.linkedin.com/in/me/"
+view = "Read a member profile or your own profile"
+create = "Create a member profile and complete onboarding"
+edit = "Edit profile photo, banner, headline, about, experience, education, licenses, projects, skills, languages, certifications and honors"
+custom_url = "Change the public profile URL"
+open_to_work = "Set the Open to Work badge and job preferences"
+services = "Create or edit a services page"
+verify = "Start identity verification for a verified badge"
+recommend = "Give, request, receive and manage recommendations"
+endorse = "Endorse a connection's skills"
+viewers = "See who viewed your profile with the available Premium entitlement"
+
+[linkedin.network]
+url = "https://www.linkedin.com/mynetwork/"
+invite = "Send a connection invitation with an optional note"
+respond = "Accept or ignore pending connection invites"
+follow = "Follow or unfollow people, companies and Pages"
+remove = "Remove a connection"
+block = "Block or unblock a member"
+mutual = "Find mutual connections"
+contacts = "Manage contact sync"
+suggestions = "Browse people you may know"
+
+[linkedin.content]
+url = "https://www.linkedin.com/feed/"
+post = "Publish a text, image, multi-image, video, document carousel or poll post"
+article = "Write or publish a long-form article"
+newsletter = "Create a newsletter or publish an edition"
+event = "Create or manage an online or in-person event"
+live = "Set up a LinkedIn Live broadcast with a supported streaming tool"
+audio_event = "Create a native audio-only event"
+repost = "Repost, reshare or share with your thoughts"
+edit_post = "Edit the commentary of your post"
+delete_post = "Delete your published post"
+comment = "Comment, quote, reply, edit or delete your own comments"
+pin_comment = "Pin or unpin a comment"
+react = "React with like, celebrate, support, love, insightful or funny"
+save = "Save or unsave a post"
+send = "Send a post in a message"
+topics = "Follow hashtags and topics where offered"
+schedule = "Schedule a member or Page post"
+
+[linkedin.messaging]
+url = "https://www.linkedin.com/messaging/"
+chat = "Read or send a direct message, 1:1 chat or group chat"
+inmail = "Send InMail with an eligible Premium account"
+requests = "Read or manage message requests"
+attachments = "Send voice notes, files and media attachments"
+archive = "Archive a conversation"
+search = "Search conversations or find a message"
+manage = "Mute or delete a conversation"
+draft = "Draft an AI-assisted reply for review"
+
+[linkedin.search]
+url = "https://www.linkedin.com/search/results/all/"
+find = "Search people, jobs, companies, schools, posts, groups, events, courses and articles"
+
+[linkedin.jobs]
+url = "https://www.linkedin.com/jobs/"
+search = "Search job listings by location, experience, salary and remote work"
+alerts = "Create or manage job alerts"
+save = "Save jobs or read saved jobs"
+apply = "Review and submit Easy Apply or open the external application link"
+resume = "Upload and manage resumes"
+prep = "Access interview preparation"
+salary = "View salary insights where offered"
+tracker = "Manage the job application tracker"
+recruit = "Post a job, manage applicants and message candidates with Recruiter or hiring tools"
+
+[linkedin.communities]
+url = "https://www.linkedin.com/groups/"
+groups = "Find or join groups and post, comment or share rich media in a group"
+pages = "Manage a company Page, post as the Page or view Page analytics"
+learning = "Find LinkedIn Learning courses and access earned certificates"
+
+[linkedin.business]
+url = "https://www.linkedin.com/feed/"
+analytics = "Read creator follower and impression analytics"
+advice = "Access Advice Sessions for verified experts where offered"
+campaigns = "Manage company ads in Campaign Manager"
+premium = "Manage Premium subscriptions and hiring tools"
+
+[linkedin.settings]
+url = "https://www.linkedin.com/mypreferences/"
+privacy = "Manage privacy, visibility and notifications"
+export = "Request an account data download"
+deactivate = "Hibernate or deactivate the account"
+
+[threads.posting]
+url = "https://www.threads.com/"
+published = "List published posts, with IDs and permalinks"
+post = "Create a text, link, photo, multi-image carousel or video post"
+quote = "Quote a post or repost it"
+edit = "Edit or delete your post"
+draft = "Save or manage drafts"
+pin = "Pin or unpin a post"
+tags = "Add topic tags or cashtags"
+music = "Attach music where available"
+crosspost = "Cross-post to or from Instagram"
+
+[threads.engagement]
+url = "https://www.threads.com/"
+react = "Like, reply, repost or quote a thread"
+share = "Share or send a thread"
+save = "Save or bookmark a thread"
+moderate = "Set reply controls, approve replies, hide replies or manage hidden words"
+ghost = "Create a temporary ghost post"
+follow = "Follow or unfollow a profile"
+manage = "Mute, block or restrict an account"
+
+[threads.discovery]
+url = "https://www.threads.com/"
+feeds = "Browse For You, Following, custom feeds, trends and activity notifications"
+search = "Search with date range, community, post type, profile and exact match filters"
+communities = "Discover communities and suggestions"
+fediverse = "Opt in to fediverse sharing through ActivityPub"
+
+[threads.messaging]
+url = "https://www.threads.com/"
+chat = "Read or send direct and group DMs"
+requests = "Review message requests"
+attachments = "Share media or long text attachments, including 10,000-character text where the composer supports it"
+
+[threads.profile]
+url = "https://www.threads.com/"
+edit = "Edit profile bio and links"
+network = "View followers and following"
+verify = "Access Meta Verified verification"
+insights = "View professional reach, engagement and follower insights"
+ads = "Manage ads on Threads through Meta Ads Manager"
+privacy = "Set profile privacy and notification controls"
+deactivate = "Deactivate the profile or delete the account"
+
+[instagram.content]
+url = "https://www.instagram.com/"
+published = "List published Instagram media, captions and permalinks"
+feed = "Publish feed photos, videos or multi-image and video carousels"
+reel = "Upload and publish a Reel"
+story = "Create a 24-hour photo or video Story"
+close_friends = "Publish a Close Friends story or change its audience"
+highlights = "Create and organize Highlights"
+live = "Start or manage an Instagram Live broadcast"
+live_shopping = "Tag products in a Live Shopping broadcast"
+edit = "Edit media with filters, crop, text, alt text, collaborators, location, tags and music"
+manage = "Manage drafts, archive, pin to profile or delete a post"
+schedule = "Schedule professional account posts"
+crosspost = "Cross-post to Facebook or Threads"
+
+[instagram.reels]
+url = "https://www.instagram.com/reels/"
+create = "Record or upload a Reel, use templates or remix"
+audio = "Find trending audio, add effects, text, stickers and captions"
+insights = "Read Reel insights"
+
+[instagram.stories]
+url = "https://www.instagram.com/"
+stickers = "Add a Story poll, quiz, questions, countdown, link, music, location, mentions and emoji slider stickers"
+draw = "Add drawings or styled text"
+replies = "Read or send story replies"
+archive = "Review the story archive and manage highlights"
+
+[instagram.engagement]
+url = "https://www.instagram.com/"
+comments = "Read and reply to comments or hide and unhide comments on your posts"
+interact = "Like, comment, reply in a thread, share, save or repost"
+mention = "Tag or mention a person"
+follow = "Follow or unfollow an account"
+moderate = "Mute, restrict, block or report an account, or hide your story from someone"
+
+[instagram.messaging]
+url = "https://www.instagram.com/direct/inbox/"
+chat = "Read or send direct and group DMs, text, photos or voice notes"
+ephemeral = "Use vanish mode or send disappearing messages"
+manage = "React, reply, pin chats and review message requests"
+close_friends = "Manage the Close Friends list"
+broadcast = "Create, manage or post to a broadcast channel"
+notes = "Share Notes or Instants ephemeral camera messages"
+post_notes = "Attach Notes to posts and Reels where offered"
+ai = "Use AI chat features where available"
+
+[instagram.discovery]
+url = "https://www.instagram.com/explore/"
+search = "Browse Explore or search for people, hashtags, keywords, audio, places and Reels"
+shopping = "Manage product tags, shops, creator shops and checkout where available"
+guides = "Create or edit Instagram Guides"
+fundraisers = "Create or manage fundraisers"
+qr = "Show or share a profile QR code"
+
+[instagram.professional]
+url = "https://www.instagram.com/"
+account = "Switch to or manage a professional business or creator account"
+insights = "View reach, engagement, followers and best times to post"
+ads = "Create ads or boost posts"
+partners = "Manage branded content and affiliate tools"
+edits = "Edit videos in the Edits app"
+avatar = "Create an avatar and use avatar stickers"
+
+[instagram.privacy]
+url = "https://www.instagram.com/accounts/edit/"
+settings = "Manage private account, activity status, comment filters, hidden words and story audience"
+supervision = "Manage time limits and supervised accounts"
+
+[facebook.feed]
+url = "https://www.facebook.com/"
+post = "Post text status updates, backgrounds, photos, video, Reels, Stories, Live, links, polls, check-ins, feelings, activities, music or fundraisers"
+react = "React with like, love, care, haha, wow, sad or angry"
+comment = "Comment with text, GIFs, images or stickers, reply to or pin a comment"
+share = "Share now, with thoughts, to a group, Page or DM"
+manage = "Save, hide, snooze or unfollow a feed item"
+
+[facebook.friends]
+url = "https://www.facebook.com/friends/"
+requests = "Send, accept or ignore friend requests"
+network = "Unfriend, follow or manage close friends, acquaintances and restricted lists"
+pokes = "Send or view pokes"
+birthdays = "View birthdays and memories"
+
+[facebook.media]
+url = "https://www.facebook.com/"
+albums = "Create or manage photo albums and videos"
+video = "Create or browse Reels, Stories, Live, Watch and Gaming streams"
+
+[facebook.messenger]
+url = "https://www.facebook.com/messages/"
+chat = "Read or send end-to-end encrypted 1:1 or group messages"
+call = "Start or answer a voice or video call"
+disappear = "Manage disappearing messages"
+interact = "Send stickers, GIFs, reactions and replies, or pin messages"
+requests = "Review message requests"
+ai = "Chat with Meta AI in Messenger"
+
+[facebook.groups]
+url = "https://www.facebook.com/groups/"
+join = "Create or join a group"
+post = "Post to a group, start a poll, upload files or create a group event"
+admin = "Use group admin tools, learning units or guides"
+
+[facebook.pages]
+url = "https://www.facebook.com/pages/"
+posts = "List published Page posts and their provider IDs"
+manage = "Create and manage Pages, roles and access"
+publish = "Post or schedule content as a Page"
+inbox = "Read or reply in the Page inbox"
+insights = "View Page insights and analytics"
+business = "Manage the Page shop, appointments, ads, reviews and recommendations"
+
+[facebook.events]
+url = "https://www.facebook.com/events/"
+manage = "Create an online or offline event, invite guests or RSVP"
+
+[facebook.marketplace]
+url = "https://www.facebook.com/marketplace/"
+search = "Search Marketplace or view saved items"
+sell = "Sell an item, create or edit a listing, manage local pickup and shipping"
+buy = "Buy a listed item, send or respond to an offer"
+
+[facebook.community]
+url = "https://www.facebook.com/"
+dating = "Use Facebook Dating where available"
+fundraisers = "Create, browse or manage fundraisers"
+saved = "Access Saved items and bookmarks"
+nearby = "Discover nearby places or listings by location"
+
+[facebook.discovery]
+url = "https://www.facebook.com/"
+search = "Search people, Pages, Groups, Marketplace, Events and posts"
+feeds = "Browse feeds, notifications, Watch and Gaming"
+
+[facebook.business]
+url = "https://business.facebook.com/"
+ads = "Use Ads Manager or boost a post"
+shops = "Create or manage shops"
+monetize = "Manage creator monetization, bonus programs and subscriptions"
+professional = "Turn on or manage professional mode for creators"
+jobs = "Manage Page jobs where available"
+
+[facebook.settings]
+url = "https://www.facebook.com/settings/"
+ai = "Use the Meta AI assistant or AI image creation and editing"
+algorithm = "Manage Your Algorithm and feed topic preferences"
+privacy = "Change privacy settings or review the activity log"
+export = "Request an account data download"
+legacy = "Choose or manage a legacy contact"
+deactivate = "Deactivate or permanently delete an account"

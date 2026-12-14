@@ -45,6 +45,8 @@ class Store:
                 CREATE INDEX IF NOT EXISTS delivery_queue ON deliveries(state,post);
                 CREATE TABLE IF NOT EXISTS linkedin_content (
                     post TEXT PRIMARY KEY REFERENCES posts(id), options TEXT NOT NULL, image_bytes BLOB);
+                CREATE TABLE IF NOT EXISTS meta_content (
+                    post TEXT PRIMARY KEY REFERENCES posts(id), options TEXT NOT NULL);
             """)
 
     @contextmanager
@@ -89,10 +91,12 @@ class Store:
                            (_crypt(json.dumps(account).encode()), target))
             return account
 
-    def create(self, targets, body, image, request_key, *, linkedin=None, image_bytes=None):
+    def create(self, targets, body, image, request_key, *, linkedin=None, image_bytes=None, meta=None):
         parts = [sorted(targets), body, image]
         if linkedin is not None:
             parts += [linkedin, hashlib.sha256(image_bytes).hexdigest() if image_bytes else None]
+        if meta is not None:
+            parts.append({"meta": meta})
         payload = json.dumps(parts, ensure_ascii=False, sort_keys=True)
         signature = hashlib.sha256(payload.encode()).hexdigest()
         with self.db(write=True) as db:
@@ -109,6 +113,8 @@ class Store:
                        (post, request_key, signature, body, image, time.time()))
             if linkedin is not None:
                 db.execute("INSERT INTO linkedin_content VALUES(?,?,?)", (post, json.dumps(linkedin), image_bytes))
+            if meta is not None:
+                db.execute("INSERT INTO meta_content VALUES(?,?)", (post, json.dumps(meta)))
             db.executemany("INSERT INTO deliveries(post,target,state) VALUES(?,?,'draft')",
                            [(post, target) for target in targets])
             return post
@@ -125,6 +131,9 @@ class Store:
             content = db.execute("SELECT options FROM linkedin_content WHERE post=?", (post,)).fetchone()
             if content:
                 result["linkedin"] = json.loads(content[0])
+            media = db.execute("SELECT options FROM meta_content WHERE post=?", (post,)).fetchone()
+            if media:
+                result["meta"] = json.loads(media[0])
             return result
 
     def recent(self, limit):
@@ -150,8 +159,9 @@ class Store:
             now = time.time()
             db.execute("""UPDATE deliveries SET state='uncertain', detail='Delivery interrupted. Check the platform.'
                           WHERE state='sending' AND started < ?""", (now - 1800,))
-            row = db.execute("""SELECT p.id, d.target, p.body, p.image, l.options, l.image_bytes
+            row = db.execute("""SELECT p.id, d.target, p.body, p.image, l.options, l.image_bytes, m.options AS meta_options
                                 FROM posts p JOIN deliveries d ON p.id=d.post LEFT JOIN linkedin_content l ON l.post=p.id
+                                LEFT JOIN meta_content m ON m.post=p.id
                                 WHERE d.state='queued' AND p.due<=? ORDER BY p.due,p.id,d.target LIMIT 1""",
                              (now,)).fetchone()
             if row:

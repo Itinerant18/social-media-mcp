@@ -2,7 +2,10 @@
 
 import re
 import time
+from typing import Literal
 from urllib.parse import urlencode, urlsplit
+
+from pydantic import BaseModel, ConfigDict
 
 from net import request
 
@@ -12,6 +15,11 @@ SCOPES = {
     "facebook": "pages_show_list,pages_read_engagement,pages_manage_posts",
     "instagram": "pages_show_list,pages_read_engagement,instagram_basic,instagram_content_publish",
     "threads": "threads_basic,threads_content_publish",
+}
+OPTIONAL_SCOPES = {
+    "instagram": {"comments": "instagram_manage_comments"},
+    "threads": {"comments": "threads_read_replies,threads_manage_replies", "search": "threads_keyword_search",
+                "insights": "threads_manage_insights"},
 }
 
 
@@ -39,7 +47,7 @@ def authorize(platform, config, state, challenge):
     if platform != "threads" and config.get("config_id"):
         params["config_id"] = config["config_id"]
     else:
-        params["scope"] = SCOPES[platform]
+        params["scope"] = ",".join([SCOPES[platform], *config.get("extra_scopes", [])])
     return endpoint + "?" + urlencode(params)
 
 
@@ -149,25 +157,99 @@ def _identifier(reply):
     return str(reply["id"])
 
 
-def _wait_for_container(graph, container_id, field, headers):
+def _wait_for_containers(graph, container_ids, field, headers):
+    pending = list(container_ids)
     for attempt in range(5):
         if attempt:
             time.sleep(60)
-        reply = request(f"{graph}/{container_id}", query={"fields": field}, headers=headers)
-        status = reply.get(field)
-        if status == "FINISHED":
+        for identifier in pending.copy():
+            reply = request(f"{graph}/{identifier}", query={"fields": field}, headers=headers)
+            status = reply.get(field)
+            if status == "FINISHED":
+                pending.remove(identifier)
+            elif status != "IN_PROGRESS":
+                raise ValueError(f"Meta media container {identifier} has status {status or 'unknown'}.")
+        if not pending:
             return
-        if status != "IN_PROGRESS":
-            raise ValueError(f"Meta media container {container_id} has status {status or 'unknown'}.")
-    raise ValueError(f"Meta media container {container_id} is still processing. No publish call was made.")
+    raise ValueError("Meta media is still processing. No publish call was made.")
+
+
+class MediaItem(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    kind: Literal["image", "video"]
+    url: str
+    alt_text: str | None = None
+
+
+class MediaPreparationError(ValueError):
+    """No public publish request was sent."""
+
+
+def prepare_media(platform, format, media, text):
+    if platform not in {"instagram", "threads"}:
+        raise ValueError("Select an Instagram or Threads target from list_accounts.")
+    if format == "carousel":
+        if not 2 <= len(media) <= 20:
+            raise ValueError("Supply 2 to 20 ordered images or videos for a carousel.")
+    elif len(media) != 1:
+        raise ValueError("Supply one media item for this format.")
+    if platform == "threads" and format in {"reel", "story"}:
+        raise ValueError("Threads supports feed or carousel media.")
+    if format == "reel" and media[0].kind != "video":
+        raise ValueError("A Reel requires a video.")
+    if format == "story" and text:
+        raise ValueError("Supply the finished Story media without a caption.")
+    if len(text) > (500 if platform == "threads" else 2200):
+        raise ValueError("The caption exceeds the platform limit.")
+    for item in media:
+        url = urlsplit(item.url)
+        if url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None:
+            raise ValueError("Supply a publicly accessible HTTPS media URL.")
+        if item.alt_text and platform == "instagram" and (item.kind != "image" or format == "story"):
+            raise ValueError("Instagram alt text requires a feed or carousel image.")
+    return {"format": format, "media": [item.model_dump(exclude_none=True) for item in media]}
+
+
+def publish_media(platform, config, account, text, options):
+    threads = platform == "threads"
+    graph = f"{THREADS_API}/v1.0" if threads else f"https://graph.facebook.com/{_graph_version(config)}"
+    edge, publish_edge, status = ("threads", "threads_publish", "status") if threads else ("media", "media_publish", "status_code")
+    endpoint = f"{graph}/{account['id']}"
+    headers = _bearer(account["access_token"])
+    format = options["format"]
+    caption = {"text" if threads else "caption": text} if text else {}
+    try:
+        children = []
+        for item in options["media"]:
+            kind = item["kind"]
+            params = {} if kind == "text" else {kind + "_url": item["url"]}
+            if threads:
+                params["media_type"] = kind.upper()
+            elif format == "story":
+                params["media_type"] = "STORIES"
+            elif kind == "video":
+                params["media_type"] = "VIDEO" if format == "carousel" else "REELS"
+            if item.get("alt_text"):
+                params["alt_text"] = item["alt_text"]
+            params.update({"is_carousel_item": "true"} if format == "carousel" else caption)
+            children.append(_identifier(request(f"{endpoint}/{edge}", method="POST", form=params, headers=headers)))
+        _wait_for_containers(graph, children, status, headers)
+        creation_id = children[0]
+        if format == "carousel":
+            params = {"media_type": "CAROUSEL", "children": ",".join(children), **caption}
+            creation_id = _identifier(request(f"{endpoint}/{edge}", method="POST", form=params, headers=headers))
+            _wait_for_containers(graph, [creation_id], status, headers)
+    except ValueError as err:
+        raise MediaPreparationError(str(err)) from None
+    return _identifier(request(f"{endpoint}/{publish_edge}", method="POST",
+                               form={"creation_id": creation_id}, headers=headers))
 
 
 def publish(platform, config, account, text, image_url):
-    identifier = account["id"]
-    headers = _bearer(account["access_token"])
-    graph = (f"{THREADS_API}/v1.0" if platform == "threads"
-             else f"https://graph.facebook.com/{_graph_version(config)}")
     if platform == "facebook":
+        graph = f"https://graph.facebook.com/{_graph_version(config)}"
+        identifier = account["id"]
+        headers = _bearer(account["access_token"])
         if image_url:
             reply = request(f"{graph}/{identifier}/photos", method="POST",
                             form={"caption": text, "url": image_url}, headers=headers)
@@ -175,21 +257,9 @@ def publish(platform, config, account, text, image_url):
         reply = request(f"{graph}/{identifier}/feed", method="POST", form={"message": text}, headers=headers)
         return _identifier(reply)
 
-    if platform == "instagram":
-        if not image_url:
-            raise ValueError("Instagram feed posts require a public JPEG image URL.")
-        params = {"image_url": image_url, "caption": text}
-        create_edge, publish_edge, status_field = "media", "media_publish", "status_code"
-    elif platform == "threads":
-        params = {"media_type": "IMAGE" if image_url else "TEXT", "text": text}
-        if image_url:
-            params["image_url"] = image_url
-        create_edge, publish_edge, status_field = "threads", "threads_publish", "status"
-    else:
+    if platform not in {"threads", "instagram"}:
         raise ValueError("Unsupported Meta platform.")
-    container = request(f"{graph}/{identifier}/{create_edge}", method="POST", form=params, headers=headers)
-    container_id = _identifier(container)
-    _wait_for_container(graph, container_id, status_field, headers)
-    reply = request(f"{graph}/{identifier}/{publish_edge}", method="POST",
-                    form={"creation_id": container_id}, headers=headers)
-    return _identifier(reply)
+    if platform == "instagram" and not image_url:
+        raise ValueError("Instagram feed posts require a public JPEG image URL.")
+    item = {"kind": "image", "url": image_url} if image_url else {"kind": "text"}
+    return publish_media(platform, config, account, text, {"format": "feed", "media": [item]})

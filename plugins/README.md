@@ -6,6 +6,8 @@ The MCP server is what holds the social media tools. Each plugin declares it and
 slash commands (`/social`, `/social-connect`, `/social-post`, `/social-schedule`) that
 drive those tools from the agent window.
 
+Use `/social` with a request such as “find the LinkedIn job alerts workflow” or “show the stickers available for my Instagram Story.” The command searches the operation catalog and uses the available API, browser or device tools. Media drafts can include carousels, Reels and Stories. [Account and device setup](../README.md#interactive-web-and-mobile-operations)
+
 Once a plugin is installed and enabled, type `/` in the agent window to see its
 commands. Typing a command sends a prompt; it does not toggle the MCP server at
 runtime. Enable or disable the plugin itself from the host's plugin manager.
