@@ -1,6 +1,6 @@
 ---
 name: social-post
-description: Draft a social media post for review, then publish it to the connected targets. Use when the user asks to post, publish or share content on social media.
+description: Draft and review a social media post, then publish on request. Supports LinkedIn posts, Instagram Reels, Stories and carousels, Facebook Pages, Threads and X.
 ---
 
 The user's content: $ARGUMENTS

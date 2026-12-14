@@ -1,6 +1,6 @@
 {
   "name": "socialkit-mcp",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Discover and operate LinkedIn, Threads, Instagram and Facebook from an MCP agent using provider APIs and signed-in web or mobile apps. Draft, publish and schedule content across connected accounts, including X.",
   "keywords": [
     "mcp",

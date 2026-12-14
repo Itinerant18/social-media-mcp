@@ -1,5 +1,5 @@
 ---
-description: Connect a social media account through browser OAuth. Use when the user wants to add or reconnect LinkedIn, Instagram, Facebook, Threads or X.
+description: Connect or reconnect LinkedIn, Instagram professional accounts, Facebook Pages, Threads or X (Twitter) through OAuth for social media publishing.
 ---
 
 The platform to connect is: $ARGUMENTS

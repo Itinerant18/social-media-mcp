@@ -1,20 +1,24 @@
-# Platform capabilities
+# SocialKit MCP workflows for LinkedIn, Threads, Instagram and Facebook
 
-SocialKit indexes this inventory in `list_social_capabilities`. Search by platform and keyword to find a dedicated API tool or an interactive web or device workflow. Each result includes an operation ID and the available routes. [Using these operations](../README.md#interactive-web-and-mobile-operations)
+Use this guide to find a social media task and see how an AI agent can perform it through SocialKit. The catalog covers LinkedIn, Threads, Instagram and Facebook. X (Twitter) supports text publishing and scheduling through a connected account. [X and other publishing account requirements](../README.md#platform-setup)
 
-Features vary by region, device, account type and rollout. Items marked 2026 are recent additions.
+## Find an operation through MCP
+
+Ask the agent to call `list_social_capabilities` with a platform and a keyword, such as `{"platform":"instagram","query":"poll"}`. In a plugin, the tool is `social_list_social_capabilities`. The result includes an operation ID, supported surfaces and any dedicated tools. For instance, `instagram.stories.stickers` leads to the Story editor on a signed-in device. A retired entry includes the reason and has no available surfaces.
+
+For an interactive operation, open the returned ID with `open_social_operation`, then use `inspect_social_operation` to see which controls your account can access. Features vary by region, account type, app version and device. [Browser and Appium device setup](../README.md#interactive-web-and-mobile-operations) · [MCP tool reference](../README.md#agent-tools)
 
 ## Contents
 
-- [LinkedIn](#linkedin)
-- [Threads](#threads)
-- [Instagram](#instagram)
-- [Facebook](#facebook)
-- [Quick comparison](#quick-comparison)
+- [LinkedIn profiles, posts and job search](#linkedin)
+- [Threads publishing, search and insights](#threads)
+- [Instagram Reels, Stories and comments](#instagram)
+- [Facebook Pages, Groups and Marketplace](#facebook)
+- [Compare MCP tools by task](#quick-comparison)
 
 ## LinkedIn
 
-Professional network for careers, content and business relationships.
+For a connected member, use `create_linkedin_draft` to post text, share an article link, attach a JPEG or PNG, or reshare a post. For LinkedIn job search, saved jobs, profiles and inbox workflows, the optional workspace also offers dedicated browser tools. [LinkedIn workspace setup](../README.md#linkedin-browser-workspace)
 
 ### Profile
 
@@ -35,7 +39,7 @@ Professional network for careers, content and business relationships.
 - Write articles and newsletters
 - Create in-person or online events and set up LinkedIn Live with a streaming partner. LinkedIn retired native audio events. [LinkedIn Help](https://www.linkedin.com/help/linkedin/answer/a7144422)
 - Repost (share with your thoughts), quote in comments
-- Edit and delete your posts and comments, pin comments (2026)
+- Edit and delete your posts and comments, pin comments
 - React (like, celebrate, support, love, insightful, funny), comment, reply
 - Save posts, send a post in a message, follow hashtags and topics
 - Schedule posts through Pages tools or third-party tools
@@ -64,7 +68,7 @@ Professional network for careers, content and business relationships.
 
 ### Creator, business and money
 
-- Creator analytics (followers, impressions), Advice Sessions for verified experts (2026)
+- Creator analytics (followers, impressions), Advice Sessions for verified experts
 - Company Page analytics, ads through Campaign Manager
 - Premium subscriptions, hiring tools
 
@@ -74,13 +78,13 @@ Privacy, visibility, data download, notifications, account deactivation.
 
 ## Threads
 
-Meta's text-first microblog.
+Use `create_draft` for text or a hosted image and `create_meta_media_draft` for video or carousels. With the corresponding app permissions, `search_threads_posts` searches public posts and `get_threads_insights` reads profile or post metrics. [Threads access and tool reference](../README.md#agent-tools)
 
 ### Posting
 
 - Text posts (about 500 characters), links, photos (multiple), video, carousels
 - Quote posts, reposts, edit and delete, drafts, pinned posts
-- Topic tags, cashtags (2026), music where available
+- Topic tags, cashtags, music where available
 - Cross-post to and from Instagram
 
 ### Engagement
@@ -93,24 +97,24 @@ Meta's text-first microblog.
 
 - For You, Following, custom feeds, trends, activity feed
 - Search with advanced filters (date range, community, post type, profile, exact match)
-- Communities (2026) with discovery and suggestions
+- Communities with discovery and suggestions
 - Fediverse (ActivityPub) opt-in sharing
 
 ### Messaging
 
-- Direct and group DMs (since July 2025), message requests, text attachments up to 10,000 characters, media
+- Direct and group DMs, message requests, text attachments up to 10,000 characters, media
 
 ### Profiles and extras
 
 - Bio, links, followers/following, verification through Meta Verified
 - Professional accounts with Insights (reach, engagement, followers)
 - Ads on Threads
-- Apps: iOS, Android, web, iPad (2026)
+- Apps: iOS, Android, web, iPad
 - Privacy: private profile, notification controls, deactivate or delete
 
 ## Instagram
 
-Visual social app built around photos, video and stories.
+A connected professional account can publish feed images, carousels and Reels. Eligible business accounts can publish finished Story media. To add an interactive sticker, search for `instagram.stories.stickers` and use the Story editor. [Instagram account and media requirements](../README.md#platform-setup)
 
 ### Content
 
@@ -161,7 +165,7 @@ Private account, activity status, comment filters, hidden words, story audience,
 
 ## Facebook
 
-Social network for people, communities and Pages.
+Connect a Facebook Page to publish or schedule text and photo posts through the Pages API. For personal profiles, Groups, Messenger and Marketplace, search the catalog and use a signed-in web or mobile session. [Facebook Page OAuth setup](../README.md#platform-setup)
 
 ### Feed and posting
 
@@ -203,23 +207,19 @@ Social network for people, communities and Pages.
 
 ### AI and privacy
 
-- Meta AI assistant, AI image creation and editing (2026 tools)
-- Algorithm controls: "Your algorithm" topic management (2026)
+- Meta AI assistant, AI image creation and editing
+- Algorithm controls: "Your algorithm" topic management
 - Privacy settings, activity log, data download, legacy contact, deactivation or deletion
 
 ## Quick comparison
 
-| Action | LinkedIn | Threads | Instagram | Facebook |
-|---|---|---|---|---|
-| Publish a post | Text, media, docs, articles | Text, media, carousels | Photos, carousels, Reels | Everything |
-| Edit/delete own post | Yes | Yes | Yes | Yes |
-| Like/react | 6 reactions | Yes | Yes | 7 reactions |
-| Comment/reply | Yes | Yes | Yes | Yes |
-| Repost/share | Repost | Repost, quote | Share, repost | Share |
-| Search | People, jobs, companies, posts | Posts, people, communities | Explore, tags, audio | People, groups, marketplace |
-| Job search | Full job board | No | No | Jobs feature where available |
-| Messaging/DM | Yes | Yes | Yes | Messenger |
-| Stories/live video | Live, no stories | No | Stories, live | Stories, live |
-| Groups/communities | Groups | Communities | Broadcast channels | Groups |
-| Marketplace/commerce | No | No | Shopping | Marketplace |
-| Creator analytics/ads | Yes | Yes | Yes | Yes |
+| What you want to do | Where it works | How to start in SocialKit |
+| --- | --- | --- |
+| Draft or schedule a text post | LinkedIn member, Facebook Page, Threads profile, X account | `create_draft`, then `publish_post` or `schedule_post` after review. Check the destination with `get_post`. |
+| Publish a carousel or video | Instagram professional account or Threads profile | `create_meta_media_draft` with public HTTPS media URLs. Instagram also supports Reels and eligible business account Stories. |
+| Share an article link or reshare a post | LinkedIn member | `create_linkedin_draft` with `article_url` or `reshare_urn`. Search `linkedin.content.article` to open the long-form article editor. |
+| Read or moderate comments | Instagram and Threads | `list_meta_comments` and `set_meta_comment_visibility`. Use `reply_to_instagram_comment` for Instagram replies. |
+| Find public posts or read engagement metrics | Threads | `search_threads_posts` or `get_threads_insights` with the appropriate access. |
+| Find a job, add a Story poll or browse Marketplace | LinkedIn, Instagram or Facebook | Search the catalog for `linkedin.jobs.search`, `instagram.stories.stickers` or `facebook.marketplace.search`. Use a listed surface or dedicated tool. |
+
+For the complete set of searchable IDs and descriptions, see the [operation catalog source](../social_capabilities.toml).

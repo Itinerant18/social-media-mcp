@@ -1,5 +1,5 @@
 ---
-description: Discover and perform LinkedIn, Threads, Instagram and Facebook operations, or inspect connected social accounts and publishing targets.
+description: Find LinkedIn, Instagram, Facebook and Threads workflows by keyword, or list connected SocialKit accounts and publishing targets.
 ---
 
 Use the SocialKit tools supplied by the host. The workspace prefixes these with `social_`. Read the user's request from $ARGUMENTS when provided.

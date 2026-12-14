@@ -1,6 +1,6 @@
 ---
 name: social-schedule
-description: Schedule a social media post for a future time. Use when the user wants a post to go out later.
+description: Schedule social media posts for connected LinkedIn, Instagram, Facebook Page, Threads or X accounts. Confirm the destination, date and time zone.
 ---
 
 Input: $ARGUMENTS

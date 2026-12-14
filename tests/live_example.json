@@ -1,0 +1,10 @@
+[
+  {
+    "operation_id": "instagram.discovery.search",
+    "surface": "web",
+    "target_url": "https://www.instagram.com/accounts/login/",
+    "steps": [
+      {"expect": "Password"}
+    ]
+  }
+]
